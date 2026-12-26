@@ -1,48 +1,55 @@
-# SmaliX Desktop
+<div align="center">
 
-[![Windows](https://img.shields.io/badge/platform-Windows-blue.svg)](#)
-[![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](#)
-[![License](https://img.shields.io/badge/license-N/A-lightgrey.svg)](#license)
+# ⚡ SmaliX Desktop
 
-SmaliX Desktop is a Windows desktop application for decompiling Android APKs, editing Smali files, viewing decompiled Java code, rebuilding APKs, aligning and signing APKs, and using an AI assistant for project analysis.
+**A modern Windows desktop suite to decompile Android APKs, edit Smali, inspect Java, rebuild, align, sign, and analyze projects with AI.**
 
-The application is built with Python, Tkinter, CustomTkinter, apktool, and optionally JADX.
+<p>
+  <a href="https://github.com/MahialamDev/smalix/releases/tag/v1.0.0">
+    <img src="https://img.shields.io/badge/Release-v1.0.0-2ea44f?style=for-the-badge&logo=github" alt="Release v1.0.0" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20|%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/License-N%2FA-lightgrey?style=for-the-badge" alt="License N/A" />
+</p>
+
+<p>
+  <a href="https://github.com/MahialamDev/smalix/releases/tag/v1.0.0">
+    <img src="https://img.shields.io/badge/⬇%20Download%20v1.0.0-Windows%20Build-238636?style=for-the-badge" alt="Download v1.0.0" />
+  </a>
+  <a href="#-installation">
+    <img src="https://img.shields.io/badge/🚀%20Get%20Started-Docs-1f6feb?style=for-the-badge" alt="Get Started" />
+  </a>
+</p>
+
+<img src="./ui-images.png" alt="SmaliX Desktop UI" width="100%" />
+
+</div>
 
 > **Authorization notice:** Only analyze applications you own or applications for which you have explicit permission. Reverse engineering and APK modification may be restricted by local law and application terms.
 
 ---
 
-## Features
+## ✨ Overview
 
-- Decompile APK files with apktool
-- Open existing apktool output folders
-- Use fast code-only decompilation or full resource decompilation
-- Browse and edit Smali classes
-- View Java output from JADX
-- Use a built-in Smali-to-Java outline when JADX is unavailable
-- Highlight Java and Smali syntax
-- Explain Smali instructions and directives
-- Search an entire decompiled project
-- Find callers and callees for a method
-- Display a method-level call graph
-- Synchronize Java lines with matching Smali lines
-- Apply quick patches:
-  - return `true`
-  - return `false`
-  - return `null`
-  - return `void`
-  - invert a conditional branch
-  - replace an instruction with `nop`
-- Rebuild APK files
-- Align rebuilt APK files with `zipalign`
-- Sign APK files with `apksigner`
-- Create or reuse a debug signing keystore
-- Chat with Claude, Gemini, or OpenAI
-- Require approval before AI-generated edits and build actions
+**SmaliX Desktop** is a Windows desktop application built with **Python**, **Tkinter**, **CustomTkinter**, **apktool**, and optionally **JADX**. It streamlines the entire APK reverse-engineering and patching workflow inside one clean interface—from decompiling and editing Smali to syncing Java code, rebuilding, aligning, signing, and collaborating with an approval-gated AI assistant.
 
 ---
 
-## Requirements
+## 🚀 Key Features
+
+| Category | Capabilities |
+|---|---|
+| **Decompilation** | Decompile APKs with `apktool`, open existing output folders, choose fast (code-only) or full resource mode |
+| **Editing & Analysis** | Browse/edit Smali classes, view Java via JADX (or built-in Smali-to-Java outline), syntax highlighting, clickable line explanations, full-project search |
+| **Navigation & Graphs** | Find callers/callees for any method, view method-level call graphs, synchronize Java lines with matching Smali lines |
+| **Quick Patches** | Return `true` / `false` / `null` / `void`, invert conditional branches (`if-*`), replace instructions with `nop` |
+| **Build & Sign** | Rebuild APKs, align with `zipalign`, sign with `apksigner`, create/reuse debug keystores (or use a temporary random key) |
+| **AI Assistant** | Chat with Claude, Gemini, or OpenAI with built-in safety limits and explicit approval before edits or builds |
+
+---
+
+## 🧰 Requirements
 
 ### Required for source execution
 
@@ -60,396 +67,209 @@ The application is built with Python, Tkinter, CustomTkinter, apktool, and optio
 | Requirement | Purpose |
 |---|---|
 | JADX | Displays real decompiled Java source |
-| `keyring` | Stores API keys in the operating system credential store |
+| `keyring` | Stores API keys in Windows Credential Manager |
 | AI provider API key | Enables the built-in AI assistant |
 
 ### Verified development environment
 
-The project was compiled successfully in the following environment:
-
-- Python `3.14.7`
+- Python `3.14.7` *(Python `3.11` or `3.12` recommended for better third-party compatibility)*
 - CustomTkinter `6.0.0`
 - Microsoft JDK 17
-- JADX available through the system PATH
-- apktool, zipalign, and apksigner require configuration in the Tools dialog before use
-
-Python 3.11 or 3.12 is recommended for better third-party compatibility.
+- JADX available through the system `PATH`
+- `apktool`, `zipalign`, and `apksigner` configured via the **Tools** dialog
 
 ---
 
-## Installation
+## 📦 Installation
 
-Choose one of these methods:
+<div align="center">
 
-- **Run from source:** use Python and the project files.
-- **Run the built application:** use `dist\main.exe` without installing Python.
+| Method | Description | Quick Link |
+|---|---|---|
+| **Prebuilt Executable** | Run `dist\main.exe` without installing Python | [Download v1.0.0](https://github.com/MahialamDev/smalix/releases/tag/v1.0.0) |
+| **Run from Source** | Run directly using Python and virtual environment | [See steps below](#option-a-run-from-source) |
+
+</div>
 
 ### Option A: Run from source
 
-#### 1. Clone the repository
-
 ```powershell
-git clone https://github.com/MahialamDev/smailx.git
+# 1. Clone the repository
+git clone [https://github.com/MahialamDev/smailx.git](https://github.com/MahialamDev/smailx.git)
 cd smailx
-```
 
-#### 2. Create a virtual environment
-
-```powershell
+# 2. Create and activate a virtual environment
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
+# 3. Install dependencies
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+
+# 4. (Optional) Store API keys in Windows Credential Manager
+pip install keyring
+
+# 5. Start the application
+python main.py
 ```
 
-If PowerShell blocks virtual-environment activation:
+<details>
+<summary><b>If PowerShell blocks virtual-environment activation</b></summary>
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-#### 3. Install the optional keyring package
+</details>
 
-The keyring package stores API keys in Windows Credential Manager:
+### Option B: Run the prebuilt executable
 
-```powershell
-pip install keyring
-```
-
-Without `keyring`, API keys are stored in the fallback JSON file described below.
-
-#### 4. Configure external tools
-
-Open the application and use **Tools** to configure:
-
-- JDK `java`
-- JDK `keytool`
-- apktool executable or JAR
-- Android SDK `zipalign`
-- Android SDK `apksigner`
-- optional JADX executable
-
-#### 5. Start the application
-
-```powershell
-python main.py
-```
-
-### Option B: Run the already-built executable
-
-1. Open the project folder.
-2. Open the `dist` folder.
-3. Double-click `main.exe`.
-
-The executable starts with no Python command:
+1. Download the release package from [**SmaliX v1.0.0**](https://github.com/MahialamDev/smalix/releases/tag/v1.0.0) (or open the project's `dist` folder).
+2. Double-click `main.exe`.
+3. Open **Tools** inside the app and configure JDK, `apktool`, Android SDK Build Tools, and optional JADX paths.
 
 ```text
 dist\main.exe
 ```
 
-The executable still requires JDK, apktool, Android SDK Build Tools, and any selected optional tools. Configure their paths from **Tools** after the app opens.
-
 ---
 
-## External Tools
+## 🔧 External Tools Setup
 
 Open **Tools** in the application to configure executable paths.
 
-### JDK
+<details>
+<summary><b>1. JDK (<code>java</code> & <code>keytool</code>)</b></summary>
 
-The JDK must provide `java` and `keytool`.
-
+Verify installation:
 ```powershell
 java -version
 keytool -help
 ```
 
-Example environment configuration:
-
+Example environment variables:
 ```powershell
 setx JAVA_HOME "C:\Program Files\Microsoft\jdk-17.0.20.8-hotspot"
 setx PATH "%JAVA_HOME%\bin;%PATH%"
 ```
 
-### apktool
+</details>
 
-SmaliX supports:
+<details>
+<summary><b>2. apktool</b></summary>
 
-- an apktool executable in `PATH`
-- an apktool executable selected in **Tools**
-- an apktool JAR selected in **Tools**
+SmaliX automatically supports:
+- an `apktool` executable in `PATH`
+- an `apktool` executable selected in **Tools**
+- an `apktool` JAR selected in **Tools**
 - an `apktool*.jar` file found in the application directory or current working directory
 
-Apktool JAR files are executed with the configured JDK:
-
+JAR execution command used under the hood:
 ```powershell
 java -jar apktool.jar d -f -o output input.apk
 ```
 
-### Android SDK Build Tools
+</details>
 
-Install Android SDK Build Tools, then configure `ANDROID_HOME` or `ANDROID_SDK_ROOT`.
+<details>
+<summary><b>3. Android SDK Build Tools (<code>zipalign</code> & <code>apksigner</code>)</b></summary>
 
-Typical executable locations:
-
+Typical locations:
 ```text
 <ANDROID_SDK>\build-tools\<latest-version>\zipalign.exe
 <ANDROID_SDK>\build-tools\<latest-version>\apksigner.bat
 ```
 
 Example:
-
 ```powershell
 setx ANDROID_HOME "C:\Users\<username>\AppData\Local\Android\Sdk"
 setx ANDROID_SDK_ROOT "C:\Users\<username>\AppData\Local\Android\Sdk"
 ```
 
-### JADX
+</details>
 
-JADX is optional. If it is not available in `PATH`, open **Tools** and use **Download JADX**.
+<details>
+<summary><b>4. JADX (Optional)</b></summary>
 
-The downloader:
+If JADX is not in `PATH`, open **Tools** → **Download JADX**. The built-in downloader:
+1. Retrieves the latest JADX release metadata from GitHub
+2. Downloads and extracts it to `%USERPROFILE%\.smalix_desktop\jadx\current`
+3. Saves the executable path to `config.json`
 
-1. retrieves the latest JADX release metadata from GitHub
-2. downloads the JADX ZIP archive
-3. extracts it to `%USERPROFILE%\.smalix_desktop\jadx\current`
-4. saves the executable path to the application configuration
-
-An existing JADX executable can also be selected manually.
-
----
-
-## Running a Project
-
-### Open an APK
-
-1. Click **Open APK**.
-2. Select an `.apk` file.
-3. Enable or disable **Fast (code-only)**.
-4. Wait for apktool to finish decompiling and scanning the project.
-
-Fast mode skips resource and manifest decoding. Normal mode provides better resource and manifest support but may take longer.
-
-The apktool project is stored by default under:
-
-```text
-%USERPROFILE%\.smalix_desktop\projects\<apk-name>\
-```
-
-### Open a Decompiled Folder
-
-1. Click **Open Folder**.
-2. Select an apktool output folder containing `smali/` or `smali_classes*`.
-3. The folder must normally also contain `apktool.yml`.
-
-An already decompiled project can be opened without repeating the apktool decode step.
+</details>
 
 ---
 
-## Editing Smali
+## 🖥️ Usage Guide
 
-1. Select a `.smali` file in the project tree.
-2. Edit the right-hand Smali editor.
-3. Press `Ctrl+S` or click **Save**.
+### 1. Open a Project
 
-Unsaved changes are protected when switching files or closing the application.
+- **Open APK:** Click **Open APK**, select an `.apk`, toggle **Fast (code-only)** if you want to skip resources/manifest, and wait for decompilation. Projects are saved under:
+  ```text
+  %USERPROFILE%\.smalix_desktop\projects\<apk-name>\
+  ```
+- **Open Folder:** Click **Open Folder** and select an existing apktool output folder containing `smali/` (or `smali_classes*`) and normally `apktool.yml`.
 
-Supported editor actions include:
+### 2. Edit Smali & Sync Java
 
-- `Ctrl+F` to search the active editor
-- line selection
-- syntax highlighting
-- clickable line explanations
-- method detection
-- calls/called-by view
-- quick return patches
-- conditional inversion
-- instruction replacement
+- Select a `.smali` file from the project tree, edit in the right pane, and press `Ctrl+S` (or click **Save**).
+- Use `Ctrl+F` to search inside the active editor *(5 MB file-size limit)*.
+- Unsaved changes are protected when switching files or closing the app.
+- Toggle **Sync** in the toolbar to map clicked Java lines directly to matching Smali blocks (falls back to a generated Smali outline when JADX is unavailable).
 
-The editor has a 5 MB file-size limit.
+### 3. Project Search
 
----
+Searches `.smali`, `.xml`, `.yml`, `.json`, and `.txt` files across the project with capped results to keep the UI responsive.
 
-## Java and Smali Synchronization
+### 4. Quick Patches
 
-When JADX output is available, SmaliX:
+Place the cursor inside a method in the Smali editor, then use the patch buttons:
 
-1. finds the Java source corresponding to the current Smali class
-2. displays it in the Java pane
-3. maps a clicked Java line to the most likely Smali line
-4. highlights and centers the matching Smali block
+| Patch | Required Return Type / Target | Notes |
+|---|---|---|
+| `true` / `false` | Boolean or integer-like type | Replaces method body with valid return sequence |
+| `null` | Object or array | Abstract/native methods cannot be patched |
+| `void` | `void` | Replaces method body with `return-void` |
+| **Branch flip** | `if-*` instruction | e.g., `if-eqz -> if-nez`, `if-ltz -> if-gez`, `if-ne -> if-eq` |
+| **Replace with NOP** | Any instruction | Warns if replacing `invoke-*` may break a following `move-result` |
 
-Without JADX, the Java pane shows a generated Smali outline.
+### 5. Rebuild & Sign
 
-Use the **Sync** checkbox in the toolbar to enable or disable Java-to-Smali synchronization.
+- **Rebuild:** Save your edits and click **Rebuild**. Output path:
+  ```text
+  <project>\dist\<apk-name>-smalix-rebuilt.apk
+  ```
+  *(If framework errors occur, open **Tools → Fix framework** and reopen the APK in normal mode.)*
 
----
-
-## Project Search
-
-The search box searches text in project files with the following extensions:
-
-- `.smali`
-- `.xml`
-- `.yml`
-- `.json`
-- `.txt`
-
-Search results are capped to keep the interface responsive.
-
-The AI assistant also exposes bounded project search and file-reading actions.
+- **Sign:** Runs `zipalign`, creates/reuses the debug keystore (or enable **Random key** for a temporary one), signs with `apksigner`, verifies alignment & certificate, and prints a SHA-256 checksum. Output path:
+  ```text
+  <project>\dist\<apk-name>-smalix-aligned-debugSigned.apk
+  ```
 
 ---
 
-## Quick Patches
+## 🤖 AI Assistant
 
-Place the cursor inside a method in the Smali editor, then use the patch buttons.
+Open the right sidebar via the **Chat** button and configure your provider inside **Settings**.
 
-### Return patches
+| Provider | Default Model | Environment Variable Fallback |
+|---|---|---|
+| Anthropic Claude | `claude-sonnet-5-5` | `$env:ANTHROPIC_API_KEY` |
+| Google Gemini | `gemini-2.5-flash` | `$env:GEMINI_API_KEY` |
+| OpenAI ChatGPT | `gpt-4o` | `$env:OPENAI_API_KEY` |
 
-The patch assistant replaces the method body with a valid return sequence based on the method return type.
+### Safety & Action Approval
 
-| Patch | Required return type |
-|---|---|
-| `true` | boolean or integer-like type |
-| `false` | boolean or integer-like type |
-| `null` | object or array |
-| `void` | `void` |
-
-Abstract and native methods cannot be patched.
-
-### Branch flip
-
-Place the cursor on an `if-*` instruction. SmaliX changes it to the inverse conditional.
-
-Examples:
-
-```text
-if-eqz -> if-nez
-if-ltz  -> if-gez
-if-ne   -> if-eq
-```
-
-### Replace with NOP
-
-Place the cursor on an instruction and replace it with `nop`.
-
-For invoke instructions, the application warns that a following `move-result` instruction may become invalid.
+- **Read-only actions (auto):** `list_dir`, `read_file`, `search`, `open_file`
+- **Mutating actions (approval required via preview cards):** `replace_in_file`, `write_file`, `patch_return`, `rebuild`, `sign`, `rebuild_sign`
+- **Guardrails:** Paths locked inside project root, 2 MB write cap per file, direct writes to `build/` and `dist/` are blocked, and search/file reads are length-limited.
 
 ---
 
-## Rebuild and Sign an APK
+## ⚙️ Configuration & Project Structure
 
-### Rebuild
-
-1. Save Smali edits.
-2. Click **Rebuild**.
-3. Wait for apktool to finish.
-
-The rebuilt APK is normally stored at:
-
-```text
-<project>\dist\<apk-name>-smalix-rebuilt.apk
-```
-
-If apktool reports framework or resource incompatibilities:
-
-1. open **Tools**
-2. select **Fix framework**
-3. reopen the APK in normal, not fast, mode
-
-### Sign
-
-**Sign** requires an already rebuilt APK.
-
-The signing workflow:
-
-1. runs `zipalign`
-2. creates or reuses a debug keystore
-3. signs the aligned APK with `apksigner`
-4. verifies ZIP alignment
-5. verifies the APK certificate
-6. calculates and prints a SHA-256 checksum
-
-The signed output is stored at:
-
-```text
-<project>\dist\<apk-name>-smalix-aligned-debugSigned.apk
-```
-
-Enable **Random key** to generate a temporary signing keystore.
-
----
-
-## AI Assistant
-
-Open the right sidebar with the **Chat** button.
-
-### Supported providers
-
-| Provider | Default model |
-|---|---|
-| Anthropic Claude | `claude-sonnet-5-5` |
-| Google Gemini | `gemini-2.5-flash` |
-| OpenAI ChatGPT | `gpt-4o` |
-
-Open **Settings** to select a provider, model, API key, and maximum agent step count.
-
-Environment-variable fallback:
-
-```powershell
-$env:ANTHROPIC_API_KEY="..."
-$env:GEMINI_API_KEY="..."
-$env:OPENAI_API_KEY="..."
-```
-
-### AI action approval
-
-Read-only actions include:
-
-- `list_dir`
-- `read_file`
-- `search`
-- `open_file`
-
-Project-changing actions require approval:
-
-- `replace_in_file`
-- `write_file`
-- `patch_return`
-- `rebuild`
-- `sign`
-- `rebuild_sign`
-
-Additional protections:
-
-- file paths must remain inside the project root
-- AI writes are limited to 2 MB per file
-- the AI cannot directly write build or dist directories
-- file contents and search results are length-limited
-- edit, patch, rebuild, and sign actions run through preview cards
-
----
-
-## Configuration and Data
-
-SmaliX stores application data in:
-
-```text
-%USERPROFILE%\.smalix_desktop\
-```
-
-### Important files
-
-```text
-config.json
-ai_settings.json
-ai_keys.json
-projects\
-smalix_debug.keystore
-jadx\
-```
+Application data is stored in `%USERPROFILE%\.smalix_desktop\`:
 
 | Path | Purpose |
 |---|---|
@@ -460,11 +280,7 @@ jadx\
 | `smalix_debug.keystore` | Persistent debug signing keystore |
 | `jadx\` | Downloaded or extracted JADX installation |
 
-API keys should not be committed to Git or shared in backups.
-
----
-
-## Project Structure
+> Never commit API keys or signing keystores to Git.
 
 ```text
 smailx/
@@ -484,243 +300,102 @@ smailx/
 
 ---
 
-## Build a Standalone Windows Executable
-
-The following commands build the Windows executable with the existing `main.spec` configuration.
-
-### 1. Open PowerShell in the project folder
+## 🛠️ Build a Standalone Windows Executable
 
 ```powershell
-cd "C:\Users\<username>\Desktop\Compailer"
-```
-
-Replace the path with the actual location of the repository.
-
-### 2. Activate the virtual environment
-
-```powershell
+# Activate virtual environment
 .\.venv\Scripts\Activate.ps1
-python --version
-```
 
-If the virtual environment is not created yet:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 3. Install PyInstaller
-
-```powershell
+# Install PyInstaller
 python -m pip install pyinstaller
-```
 
-Verify the installation:
-
-```powershell
-python -m PyInstaller --version
-```
-
-### 4. Build using the existing specification
-
-```powershell
+# Build using main.spec (Recommended)
 python -m PyInstaller main.spec --noconfirm
-```
 
-This command:
-
-- reads the build settings from `main.spec`
-- bundles Python and application dependencies
-- creates a windowed application without a console
-- uses the project name `main`
-- writes temporary build files to `build\`
-- writes the executable to `dist\`
-
-### 5. Locate and run the executable
-
-After a successful build:
-
-```powershell
+# Locate and run
 Get-Item ".\dist\main.exe"
 .\dist\main.exe
 ```
 
-Verified output location:
+- **Verified output:** `dist\main.exe` (`14.36 MB`)
+- **Clean rebuild:**
+  ```powershell
+  Remove-Item -Recurse -Force .\build, .\dist -ErrorAction SilentlyContinue
+  python -m PyInstaller main.spec --noconfirm
+  ```
+- **Alternative direct build:** `python -m PyInstaller --noconsole --onefile --name SmaliX main.py` *(creates `dist\SmaliX.exe`)*
 
-```text
-dist\main.exe
-```
-
-Verified executable size:
-
-```text
-14.36 MB
-```
-
-### 6. Clean rebuild
-
-To remove previous build output before rebuilding:
-
-```powershell
-Remove-Item -Recurse -Force .\build -ErrorAction SilentlyContinue
-Remove-Item -Recurse -Force .\dist -ErrorAction SilentlyContinue
-python -m PyInstaller main.spec --noconfirm
-```
-
-Do not delete `main.spec`; it contains the executable build configuration.
-
-### Alternative direct build command
-
-To build without using `main.spec`:
-
-```powershell
-python -m PyInstaller --noconsole --onefile --name SmaliX main.py
-```
-
-The direct build creates:
-
-```text
-dist\SmaliX.exe
-```
-
-The existing `main.spec` build is recommended because it matches the current project configuration.
-
-### What is and is not bundled
-
-The executable includes Python and the application modules. It does not include or replace external Android tooling.
-
-Users still need to install or configure:
-
-- JDK
-- `keytool`
-- apktool
-- Android SDK `zipalign`
-- Android SDK `apksigner`
-- optional JADX
+*Note: PyInstaller bundles Python and app modules only; users still need JDK, `apktool`, Android SDK Build Tools, and optional JADX.*
 
 ---
 
-## Troubleshooting
+## 🩺 Troubleshooting
 
-### `customtkinter` is missing
+<details>
+<summary><b><code>customtkinter</code> is missing</b></summary>
 
 ```powershell
 python -m pip install --upgrade customtkinter
 python -c "import customtkinter; print(customtkinter.__version__)"
 ```
 
-### apktool is not found
+</details>
 
-- configure apktool in the **Tools** dialog
-- add apktool to `PATH`
-- place an `apktool*.jar` in the application or project directory
-- verify that `java` is available if using an apktool JAR
+<details>
+<summary><b><code>apktool</code>, <code>zipalign</code>, or <code>apksigner</code> not found</b></summary>
 
-### zipalign or apksigner is not found
+- Configure paths manually in the **Tools** dialog.
+- Add `apktool` to `PATH` or place `apktool*.jar` in the app/project folder (with `java` available).
+- Install Android SDK Build Tools and set `ANDROID_HOME` / `ANDROID_SDK_ROOT`.
 
-- install Android SDK Build Tools
-- set `ANDROID_HOME` or `ANDROID_SDK_ROOT`
-- configure the executables manually in **Tools**
+</details>
 
-### Framework or rebuild errors
+<details>
+<summary><b>Framework, rebuild, or JADX issues</b></summary>
 
-- use **Fix framework** in **Tools**
-- reopen the APK in normal mode
-- verify that the Android SDK platform JAR is available
+- Run **Tools → Fix framework** and reopen the APK in normal (non-fast) mode.
+- For JADX, ensure it is downloaded/installed, the original APK exists next to the project, and the `sources` directory is valid.
 
-### JADX does not show Java code
+</details>
 
-- install or download JADX
-- verify the original APK exists next to the decompiled project
-- use normal APK decompilation instead of fast mode
-- open a valid JADX `sources` directory
+<details>
+<summary><b>AI API errors</b></summary>
 
-### AI API errors
+- Check your API key, selected provider/model, and network/proxy access.
+- Retry after HTTP `429` or provider `529` responses.
 
-- verify the API key
-- verify the selected provider and model
-- verify network and proxy access
-- retry after HTTP `429` or provider `529` responses
-- verify whether `keyring` is available
+</details>
 
 ---
 
-## Development Validation
+## ✅ Development Validation & Security
 
-There is currently no dedicated automated test suite or CI workflow.
-
-Run the available syntax validation with:
+There is currently no automated test suite or CI workflow. Run basic syntax validation with:
 
 ```powershell
 python -m compileall -q .
 python main.py
 ```
 
-Perform a manual smoke test after code changes:
+Manual smoke test checklist: Open APK/folder • Edit & save Smali • Sync Java/Smali • Project search • Find callers • Rebuild • Align & sign • Test AI read actions and edit approval/rejection.
 
-- open an APK
-- open a decompiled folder
-- edit and save a Smali file
-- synchronize Java and Smali lines
-- run project search
-- find callers
-- rebuild the APK
-- align and sign the APK
-- test AI read actions
-- test AI edit approval and rejection
+**Privacy & Security:** All decompilation happens locally on disk. AI requests are sent directly to your chosen provider and may include project context. AI actions cannot escape the project root or directly modify `build/` / `dist/`.
 
 ---
 
-## Privacy and Security
+## 🤝 Contributing
 
-- project files remain on local disk
-- APK decompilation occurs locally
-- API requests are sent directly to the selected AI provider
-- project context may be included in AI requests
-- API keys are stored in an OS keyring, fallback JSON file, or environment variable
-- AI cannot write outside the project root
-- AI cannot write build or dist directories directly
-- AI edits, patches, builds, and signing require approval
+1. Fork the repository and create a feature branch.
+2. Compile Python source after changes (`python -m compileall -q .`).
+3. Run manual tests for affected external-tool workflows.
+4. Open a pull request or issue.
 
-Do not place API keys or signing keystores in the source repository.
+Helpful areas: automated tests, GitHub Actions Windows builds, Linux/macOS validation, screenshots/GIFs, stronger Smali validation & Java-to-Smali mapping, more patch templates, release packaging, and licensing.
 
 ---
 
-## Contributing
+## 📄 License
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Compile Python source after changes.
-4. Run manual tests for affected external-tool workflows.
-5. Open a pull request or issue.
+This repository does not currently include a license file or license declaration. Do not distribute the project commercially or assume reuse rights until the repository owner adds an explicit license.
 
-Useful contributions include:
-
-- automated tests
-- GitHub Actions Windows builds
-- Linux and macOS validation
-- screenshots and demo GIFs
-- improved Smali validation
-- stronger Java-to-Smali mapping
-- additional patch templates
-- release packaging
-- license information
-
----
-
-## License
-
-This repository does not currently include a license file or license declaration.
-
-Do not distribute the project commercially or assume reuse rights until the repository owner has added an explicit license.
-
-Third-party tools and libraries retain their own licenses:
-
-- apktool
-- JADX
-- Android SDK Build Tools
-- CustomTkinter
-- keyring
+Third-party tools and libraries retain their own licenses: `apktool`, `JADX`, `Android SDK Build Tools`, `CustomTkinter`, and `keyring`.
